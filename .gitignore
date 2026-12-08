@@ -1,0 +1,9 @@
+# Flash dumps might hold the WiFi credentials and the Tuya local key. Keep them local only.
+*.bin
+
+esphome/secrets.yaml
+esphome/.esphome/
+__pycache__/
+*.log
+.DS_Store
+.idea/
