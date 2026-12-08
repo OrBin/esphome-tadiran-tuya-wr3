@@ -9,6 +9,13 @@ The firmware replaces the stock Tuya firmware. Compared with the stock firmware:
 
 Tested: all 5 modes, the 4 fan speeds, the setpoint and power, against the wall panel.
 
+## Disclaimer
+
+- This project is not affiliated with, endorsed by, or supported by Tadiran or Tuya. "Tadiran" and "Tuya" are trademarks of their owners. We use the names only to identify the compatible hardware.
+- Use this project at your own risk. The author gives no warranty and accepts no liability for any damage or loss that results from its use.
+- A change to the module firmware might void the warranty of the module or the AC.
+- This firmware writes to the AC control board. Read [What the configuration does](#what-the-configuration-does) before you flash it.
+
 ## Repository layout
 
 | Path | Purpose |
@@ -77,7 +84,7 @@ When a LibreTiny release includes both PRs, remove the `framework:` block from t
 
 ## Local modbus component patch
 
-`esphome/components/modbus/` is a copy of the ESPHome 2026.11.2 `modbus` component with one change in `modbus.cpp` (`send`):
+`esphome/components/modbus/` is a copy of the ESPHome 2026.11.2 `modbus` component, under the ESPHome license (GPLv3 for the C++ files, MIT for the Python files, see `esphome/components/modbus/LICENSE`). It has one change in `modbus.cpp` (`send`):
 
 - On LibreTiny AmebaZ, `SerialClass::flush()` calls `UART_WaitBusy(uart, 10)` and gives up after ~1ms. At 9600 baud, an 8-byte request takes ~8.3ms.
 - The stock code then drops DE (the RS485 direction pin) too early, which can cut the end of the frame.
@@ -147,3 +154,7 @@ Run with `uv run -q --no-project --with capstone python -I tools/<script>.py ...
 - `tools/disasm.py <bin> <start> <end>`: disassemble Thumb code from a flash dump. Addresses are hex code addresses (flash offset + 0x08000000). String literals show next to the loads that reference them.
 - `tools/find_calls.py <bin> <target> ...`: find every `BL` call to the given code addresses.
 - `tools/modbus_log_stats.py <log>`: count requests, replies, CRC errors and timeouts in an ESPHome log with `uart_debug`, and list register value changes. No extra packages needed.
+
+## License
+
+MIT, see `LICENSE`. Exception: `esphome/components/modbus/` is a copy of ESPHome code under the ESPHome license (GPLv3 for the C++ files, MIT for the Python files). See `esphome/components/modbus/LICENSE`.
