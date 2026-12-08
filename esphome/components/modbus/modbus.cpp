@@ -1,3 +1,6 @@
+// Modified copy of ESPHome 2026.11.2 esphome/components/modbus/modbus.cpp (GPLv3, see LICENSE).
+// Changed 2026-12-08: the send path holds DE for the full frame time (search "full frame time").
+
 #include "modbus.h"
 
 #include <algorithm>
